@@ -1,0 +1,130 @@
+:root{
+  --bg:#000;
+  --text:#8cff7a; /* terminal green */
+  --muted:#4f8f5a;
+  --glow: 0 0 12px rgba(140,255,122,0.14), 0 0 30px rgba(140,255,122,0.06);
+  --mono:"Consolas","Courier New",monospace;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--bg);
+  margin:0;
+  padding:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  font-family:var(--mono);
+  color:var(--text);
+}
+
+.terminal{
+  width: 850px;
+  max-width:95vw;
+  height: 350px;  
+  background:#050505;
+  border:1px solid rgba(140,255,122,0.1);
+  border-radius:8px;
+  padding:20px;
+  box-shadow:var(--glow);
+
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.header{
+  width:100%;
+  padding:8px 0;
+  color:#a8a8a8;
+  font-size:14px;
+  border-bottom:1px solid #333;
+  margin-bottom:15px;
+}
+
+.lines {
+  font-size: 20px;      /* bigger text */
+  line-height: 1.5;     
+  width: 100%;          
+  height: 100%;         
+  overflow-y: auto;     
+  overflow-x: hidden;   
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  box-sizing: border-box;
+}
+
+.lines .prompt {
+  display: block;       
+  max-width: 100%;      
+  overflow-wrap: break-word;
+}
+
+.cursor{
+  display:inline-block;
+  width:10px;
+  height:20px;
+  background:var(--text);
+  margin-left:5px;
+  animation:blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink{
+  50%{opacity:0}
+}
+
+.controls{
+  margin-top:15px;
+  display:flex;
+  gap:12px;
+}
+
+.cmd{
+  background:transparent;
+  color:var(--text);
+  border:1px solid rgba(140,255,122,0.3);
+  padding:8px 14px;
+  border-radius:5px;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+}
+.cmd:hover{
+  background:rgba(140,255,122,0.1);
+}
+
+.cmd:disabled{
+  opacity:0.4;
+  cursor:not-allowed;
+}
+
+.post{
+  margin-top:12px;
+  font-size:14px;
+  color:var(--muted);
+}
+
+/* GLITCH EFFECT */
+.glitch {
+  animation: glitch 0.25s infinite;
+}
+
+@keyframes glitch {
+  0% { text-shadow: 2px 0 red, -2px 0 blue; transform: translate(1px, -1px); }
+  20% { text-shadow: -2px 0 red, 2px 0 blue; transform: translate(-1px, 1px); }
+  40% { text-shadow: 3px 0 lime, -3px 0 #ff00ff; transform: translate(2px, 0); }
+  60% { text-shadow: -3px 0 lime, 3px 0 #ff00ff; transform: translate(0, -2px); }
+  100% { text-shadow: 0 0 6px #00ff6a; transform: none; }
+}
+
+.screen-shake {
+  animation: shake 0.35s linear 2;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translate(0,0); }
+  25% { transform: translate(4px, -3px); }
+  50% { transform: translate(-4px, 3px); }
+  75% { transform: translate(3px, 4px); }
+}
